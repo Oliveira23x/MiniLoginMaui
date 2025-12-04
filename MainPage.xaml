@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniLoginMaui.MainPage"
+             Title="Mini Login"
+             >
+    <ContentPage.Content>
+        <StackLayout Padding="200" Spacing="25"><!-- Padding em volta do conteúdo --> <!-- Spacing é o espaçamento entre os elementos -->
+
+            <Label Text="Bem-Vindo(a)" FontAttributes="Bold"/><!-- Label é um rótulo de texto --> 
+            <Label Text="Por favor faça login para continuar"/>
+
+            <Grid ColumnSpacing="8" RowSpacing="12" Margin="0,8,0,0" 
+              RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="Auto,*"> <!-- Grid é uma grade para organizar os elementos em linhas e colunas --> <!-- ColumnSpacing é o espaçamento entre as colunas -->
+
+                <Label
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Text="Usuario:" FontAttributes="Bold ,Italic" TextColor="Red"
+                    />
+
+                <Entry
+                    x:Name="UserNameEntry"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Placeholder="Digite seu usuario" 
+                    TextChanged="OnUsernameTextChanged"/> <!-- Entry é um campo de entrada de texto -->
+
+                <Label
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Text="Senha:" FontAttributes="Bold ,Italic" TextColor="Green"
+                    />
+
+                <Entry
+                    x:Name="SenhaEntry"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Placeholder="Digite sua senha"
+                    IsPassword="True"/><!-- IsPassword é uma propriedade que oculta o texto digitado -->
+
+                <Label
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Text="Perfil:"  FontAttributes="Bold ,Italic" TextColor="Blue"
+                    />
+
+                <Picker
+                    x:Name="PerfilPicker"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    SelectedIndexChanged="OnProfileChanged">
+                    <Picker.Items>
+                        <x:String>Administrador</x:String>
+                        <x:String>Usuário</x:String>
+                        <x:String>Convidado</x:String>
+                    </Picker.Items>
+                </Picker> <!-- Picker é um controle de seleção suspensa -->
+            </Grid>
+            <Button
+                x:Name="LoginButton"
+                Text="Entrar"
+                Clicked="OnLoginClicked"/>
+            <!-- Button é um botão clicável -->
+
+
+            <Label
+                x:Name="Feedback"
+                Text="Preencha seus dados para entrar..."/>
+
+            
+        </StackLayout>
+    </ContentPage.Content>
+            
+         
+   
+        
+
+</ContentPage>

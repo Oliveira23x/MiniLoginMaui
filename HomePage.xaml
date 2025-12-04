@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniLoginMaui.HomePage"
+             Title="Area Logada">
+
+    <ContentPage.Content>
+
+        <Grid Padding="150" RowDefinitions="Auto,*,Auto"
+        RowSpacing="18">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Image Grid.Column="0" Source="neymar.png"
+                       WidthRequest="200" HeightRequest="200"
+                       VerticalOptions="Center"/>
+                <StackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label x:Name="WelcomeNeymar"
+                           Text="Olá, Usuário!"/>
+                    <Label x:Name="ProfileNeymar"
+                           Text="Perfil"/>
+                    </StackLayout>
+            </Grid>
+
+            <StackLayout Grid.Row="1">
+                
+              <Label Text="Voce entrou com sucesso na aplicacao"
+                   HorizontalOptions="Center"/>
+
+                <Frame Padding="12" CornerRadius="20"
+                   BackgroundColor="White">
+                    <StackLayout Spacing="10">
+                        <Label Text="Dica" FontAttributes="Bold"
+                           TextColor="DarkBlue"/>
+                        <Label Text="Neymar Teamo " FontSize="10" TextColor="Black"/>
+
+
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+
+            <Button Grid.Row="2" Text="Sair e voltar ao login" 
+                    Clicked="OnLogoutClicked"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
+
